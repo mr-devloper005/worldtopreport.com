@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Clock } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { NavbarShell } from '@/components/shared/navbar-shell'
 import { Footer } from '@/components/shared/footer'
 import { fetchTaskPosts } from '@/lib/task-data'
@@ -70,14 +70,6 @@ export async function TaskListPageOverride(_: { task: TaskKey; category?: string
                 {featured.title}
               </h2>
               <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-[#f9f7f2] px-2.5 py-1 text-xs font-medium text-neutral-700 ring-1 ring-[#e8e0d6]">
-                  <Clock className="h-3.5 w-3.5" aria-hidden />
-                  {new Date(featured.publishedAt || Date.now()).toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
-                </span>
                 <span>{featured.authorName || 'Guest author'}</span>
               </div>
               <p className="mt-5 line-clamp-4 text-base leading-relaxed text-neutral-600">{excerpt(featured.summary)}</p>
@@ -114,13 +106,6 @@ export async function TaskListPageOverride(_: { task: TaskKey; category?: string
                       <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-neutral-600">{excerpt(post.summary)}</p>
                       <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#f0ebe3] pt-4 text-xs text-neutral-500">
                         <span>{post.authorName || 'Guest author'}</span>
-                        <span className="tabular-nums">
-                          {new Date(post.publishedAt || Date.now()).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                          })}
-                        </span>
                       </div>
                     </div>
                   </Link>
@@ -148,9 +133,6 @@ export async function TaskListPageOverride(_: { task: TaskKey; category?: string
                     className="flex items-start justify-between gap-4 rounded-lg py-2 text-sm transition hover:bg-[#f9f7f2]"
                   >
                     <span className="font-medium leading-snug text-neutral-900 hover:text-[#e0004d]">{post.title}</span>
-                    <span className="shrink-0 text-xs tabular-nums text-neutral-500">
-                      {new Date(post.publishedAt || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                    </span>
                   </Link>
                 </li>
               ))}
